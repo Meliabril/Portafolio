@@ -1,0 +1,49 @@
+<div class="rounded-3xl border border-border bg-card/70 p-6 shadow-sm backdrop-blur-sm sm:p-7">
+  <div class="mb-5 flex items-center gap-2.5">
+    <span class="flex size-8 items-center justify-center rounded-lg bg-primary/15 text-primary">
+      <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+        <path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>
+      </svg>
+    </span>
+    <h2 class="text-sm font-bold uppercase tracking-[0.18em] text-primary">Habilidades</h2>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <!-- Técnicas -->
+    <div class="rounded-2xl border border-border bg-secondary/40 p-5">
+      <div class="mb-3 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        <h3 class="text-sm font-bold">Técnicas</h3>
+      </div>
+      <ul class="flex flex-col gap-2">
+        @for (item of skills.tecnicas; track item) {
+          <li class="flex items-center gap-2 text-sm text-muted-foreground">
+            <span class="size-1.5 shrink-0 rounded-full bg-primary"></span>
+            {{ item }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Blandas -->
+    <div class="rounded-2xl border border-border bg-secondary/40 p-5">
+      <div class="mb-3 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <h3 class="text-sm font-bold">Blandas</h3>
+      </div>
+      <ul class="flex flex-col gap-2">
+        @for (item of skills.blandas; track item) {
+          <li class="flex items-center gap-2 text-sm text-muted-foreground">
+            <span class="size-1.5 shrink-0 rounded-full bg-primary"></span>
+            {{ item }}
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>
