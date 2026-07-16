@@ -1,9 +1,11 @@
-<header class="relative overflow-hidden rounded-3xl border border-border bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-10">
-  <!-- Subtle accent glow -->
+<header class="relative z-20 rounded-3xl border border-border bg-card/70 p-7 shadow-sm backdrop-blur-sm sm:p-10">
+  <!-- Subtle accent glow (clipped to header bounds) -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-primary/20 blur-3xl"
-  ></div>
+    class="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
+  >
+    <div class="absolute -right-20 -top-24 size-72 rounded-full bg-primary/20 blur-3xl"></div>
+  </div>
 
   <div class="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
     <!-- Left: avatar + name -->
@@ -23,19 +25,19 @@
           class="text-pretty text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl"
           style="font-family: var(--font-serif)"
         >
-          {{ profile.name }}
+          {{ profile().name }}
         </h1>
         <p class="mt-2 inline-block rounded-full bg-primary/15 px-3 py-1 text-sm font-semibold text-primary">
-          {{ profile.title }}
+          {{ profile().title }}
         </p>
-        <p class="mt-2 text-sm text-muted-foreground">{{ profile.subtitle }}</p>
+        <p class="mt-2 text-sm text-muted-foreground">{{ profile().subtitle }}</p>
       </div>
     </div>
 
     <!-- Right: contact + links -->
     <div class="flex flex-col items-start gap-2.5 md:items-end">
       <a
-        [href]="'mailto:' + profile.email"
+        [href]="'mailto:' + profile().email"
         class="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
       >
         <!-- Mail icon -->
@@ -43,7 +45,7 @@
           <rect width="20" height="16" x="2" y="4" rx="2"/>
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
         </svg>
-        {{ profile.email }}
+        {{ profile().email }}
       </a>
 
       <div class="flex items-center gap-2 text-sm text-muted-foreground">
@@ -52,13 +54,13 @@
           <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
           <circle cx="12" cy="10" r="3"/>
         </svg>
-        {{ profile.location }}
+        {{ profile().location }}
       </div>
 
       <div class="mt-2 flex items-center gap-2">
         <!-- GitHub link -->
         <a
-          [href]="'https://' + profile.github"
+          [href]="'https://' + profile().github"
           target="_blank"
           rel="noreferrer"
           aria-label="GitHub"
@@ -71,7 +73,7 @@
 
         <!-- LinkedIn link -->
         <a
-          [href]="'https://' + profile.linkedin"
+          [href]="'https://' + profile().linkedin"
           target="_blank"
           rel="noreferrer"
           aria-label="LinkedIn"
@@ -82,18 +84,74 @@
           </svg>
         </a>
 
-        <!-- Download CV button -->
-        <a
-          href="/cv.pdf"
-          class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+        <!-- Download CV dropdown container -->
+        <div class="relative inline-block text-left">
+          <button
+            type="button"
+            (click)="toggleDropdown($event)"
+            class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            aria-haspopup="true"
+            [aria-expanded]="isDropdownOpen()"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" x2="12" y1="15" y2="3"/>
+            </svg>
+            <span>{{ t().downloadCv }}</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="size-3.5 transition-transform duration-200"
+              [class.rotate-180]="isDropdownOpen()"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          @if (isDropdownOpen()) {
+            <div
+              class="absolute right-0 mt-2 w-40 origin-top-right rounded-2xl border border-border bg-card/90 p-1.5 shadow-xl backdrop-blur-md z-50 transition-all"
+              role="menu"
+            >
+              <a
+                href="assets/CV_Melina_Abril_FullStackDeveloper.pdf"
+                download="CV_Melina_Abril_FullStackDeveloper.pdf"
+                (click)="closeDropdown()"
+                class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                role="menuitem"
+              >
+                {{ t().spanish }}
+              </a>
+              <a
+                href="assets/CV_Melina_Abril_FullStackDeveloper_English.pdf"
+                download="CV_Melina_Abril_FullStackDeveloper_English.pdf"
+                (click)="closeDropdown()"
+                class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                role="menuitem"
+              >
+                {{ t().english }}
+              </a>
+            </div>
+          }
+        </div>
+
+        <!-- Language toggle -->
+        <button
+          type="button"
+          (click)="toggleLanguage()"
+          class="inline-flex size-11 items-center justify-center rounded-full border border-border bg-card/60 text-foreground backdrop-blur transition-colors hover:bg-accent hover:text-accent-foreground cursor-pointer"
+          [title]="currentLang() === 'es' ? 'Switch to English' : 'Cambiar a Español'"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" x2="12" y1="15" y2="3"/>
-          </svg>
-          Descargar CV
-        </a>
+          <span class="text-xs font-bold uppercase tracking-wider">
+            {{ currentLang() === 'es' ? 'en' : 'es' }}
+          </span>
+        </button>
 
         <!-- Theme toggle -->
         <app-theme-toggle />

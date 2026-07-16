@@ -1,5 +1,6 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { profile } from '../../data/portfolio-data';
+import { Component, ChangeDetectionStrategy, inject, computed } from '@angular/core';
+import { LanguageService } from '../../../../core/language.service';
+import { portfolioData } from '../../data/portfolio-data';
 
 @Component({
   selector: 'app-about',
@@ -7,5 +8,8 @@ import { profile } from '../../data/portfolio-data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class About {
-  protected readonly profile = profile;
+  private readonly langService = inject(LanguageService);
+
+  protected readonly t = this.langService.t;
+  protected readonly profile = computed(() => portfolioData[this.langService.currentLang()].profile);
 }

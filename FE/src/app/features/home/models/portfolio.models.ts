@@ -47,3 +47,15 @@ export interface EducationItem {
   readonly place: string;
   readonly period: string;
 }
+
+export interface PortfolioData {
+  readonly profile: Profile;
+  readonly personalInfo: PersonalInfoItem[];
+  readonly languages: Language[];
+  readonly techStack: TechCategory[];
+  readonly interests: string[];
+  readonly skills: SkillSet;
+  readonly projects: Project[];
+  readonly education: EducationItem[];
+  readonly achievements: string[];
+}

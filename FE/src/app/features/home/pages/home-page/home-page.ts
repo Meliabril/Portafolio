@@ -1,11 +1,12 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Header } from '../../components/header/header';
 import { Sidebar } from '../../components/sidebar/sidebar';
 import { About } from '../../components/about/about';
 import { Skills } from '../../components/skills/skills';
 import { Projects } from '../../components/projects/projects';
 import { Education } from '../../components/education/education';
-import { profile } from '../../data/portfolio-data';
+import { LanguageService } from '../../../../core/language.service';
+import { portfolioData } from '../../data/portfolio-data';
 
 @Component({
   selector: 'app-home-page',
@@ -15,6 +16,9 @@ import { profile } from '../../data/portfolio-data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePage {
+  private readonly langService = inject(LanguageService);
+
+  protected readonly t = this.langService.t;
   protected readonly currentYear = new Date().getFullYear();
-  protected readonly profileName = profile.name;
+  protected readonly profileName = portfolioData.es.profile.name;
 }
